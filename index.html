@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Countdown to Nanabarir with 1000+ entertainment items daily!">
+  <meta name="theme-color" content="#ff6b35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NanaBari">
+  <title>🏠 Nanabarir Countdown</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="app-header">
+    <div>
+      <div class="header-logo">🏠 NanaBari</div>
+      <div class="header-sub">COUNTDOWN ENTERTAINMENT HUB</div>
+    </div>
+    <button class="install-btn hidden" id="install-btn" onclick="App.installApp()">
+      📲 Install App
+    </button>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="main-content">
+
+    <!-- ========== HOME SECTION ========== -->
+    <div id="section-home" class="section">
+      
+      <!-- Countdown -->
+      <div class="countdown-section">
+        <div class="countdown-title">🚂 Days Until Nanabarir</div>
+        <div class="countdown-grid">
+          <div class="cd-unit">
+            <span class="cd-number" id="cd-days">--</span>
+            <div class="cd-label">Days</div>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-number" id="cd-hours">--</span>
+            <div class="cd-label">Hours</div>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-number" id="cd-mins">--</span>
+            <div class="cd-label">Mins</div>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-number" id="cd-secs">--</span>
+            <div class="cd-label">Secs</div>
+          </div>
+        </div>
+        <div class="countdown-date">🗓️ May 22, 2025 — The Big Day!</div>
+      </div>
+
+      <!-- Daily Quote -->
+      <div class="daily-quote-card">
+        <div class="home-card-title">✨ Daily Quote</div>
+        <div id="daily-quote">Loading...</div>
+      </div>
+
+      <!-- Quick Cards -->
+      <div class="home-grid">
+
+        <!-- Daily Joke -->
+        <div class="home-card">
+          <div class="home-card-title">😂 Today's Joke</div>
+          <div id="home-joke">Loading...</div>
+          <div style="margin-top:12px">
+            <button class="btn-primary" onclick="App.loadHome()" style="font-size:0.8rem;padding:8px 16px">New Joke 🔀</button>
+          </div>
+        </div>
+
+        <!-- Quick Trivia -->
+        <div class="home-card">
+          <div class="home-card-title">🎯 Quick Trivia</div>
+          <div id="home-trivia">Loading...</div>
+        </div>
+
+        <!-- Daily Fact -->
+        <div class="home-card">
+          <div class="home-card-title">💡 Mind-Blowing Fact</div>
+          <div id="home-fact">Loading...</div>
+          <div style="margin-top:12px">
+            <button class="btn-primary" onclick="App.loadHome()" style="font-size:0.8rem;padding:8px 16px">New Fact 🔄</button>
+          </div>
+        </div>
+
+        <!-- Navigation tiles -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <button class="home-card" style="text-align:center;cursor:pointer;border:none;background:var(--card)" data-nav="games">
+            <div style="font-size:2rem">🎮</div>
+            <div style="font-weight:700;margin-top:8px;font-family:var(--font-display)">Games</div>
+            <div style="font-size:0.75rem;color:var(--text3);margin-top:4px">5 Mini Games</div>
+          </button>
+          <button class="home-card" style="text-align:center;cursor:pointer;border:none;background:var(--card)" data-nav="stories">
+            <div style="font-size:2rem">📖</div>
+            <div style="font-weight:700;margin-top:8px;font-family:var(--font-display)">Stories</div>
+            <div style="font-size:0.75rem;color:var(--text3);margin-top:4px">Micro Stories</div>
+          </button>
+          <button class="home-card" style="text-align:center;cursor:pointer;border:none;background:var(--card)" data-nav="words">
+            <div style="font-size:2rem">🔤</div>
+            <div style="font-weight:700;margin-top:8px;font-family:var(--font-display)">Words</div>
+            <div style="font-size:0.75rem;color:var(--text3);margin-top:4px">Scrambles + More</div>
+          </button>
+          <button class="home-card" style="text-align:center;cursor:pointer;border:none;background:var(--card)" data-nav="more">
+            <div style="font-size:2rem">⚡</div>
+            <div style="font-weight:700;margin-top:8px;font-family:var(--font-display)">More</div>
+            <div style="font-size:0.75rem;color:var(--text3);margin-top:4px">Quotes + Math</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== JOKES SECTION ========== -->
+    <div id="section-jokes" class="section hidden">
+      <div class="section-header">
+        <div class="section-icon">😂</div>
+        <div class="section-title">Jokes</div>
+      </div>
+      <div id="jokes-container">Loading...</div>
+    </div>
+
+    <!-- ========== TRIVIA SECTION ========== -->
+    <div id="section-trivia" class="section hidden">
+      <div class="section-header">
+        <div class="section-icon">🎯</div>
+        <div class="section-title">Trivia Quiz</div>
+      </div>
+      <div id="trivia-container">Loading...</div>
+    </div>
+
+    <!-- ========== RIDDLES SECTION ========== -->
+    <div id="section-riddles" class="section hidden">
+      <div class="section-header">
+        <div class="section-icon">🤔</div>
+        <div class="section-title">Riddles</div>
+      </div>
+      <div id="riddles-container">Loading...</div>
+    </div>
+
+    <!-- ========== FACTS SECTION ========== -->
+    <div id="section-facts" class="section hidden">
+      <div class="section-header">
+        <div class="section-icon">💡</div>
+        <div class="section-title">Amazing Facts</div>
+      </div>
+      <div id="facts-container">Loading...</div>
+    </div>
+
+    <!-- ========== GAMES SECTION ========== -->
+    <div id="section-games" class="section hidden">
+      <div class="section-header">
+        <div class="section-icon">🎮</div>
+        <div class="section-title">Mini Games</div>
+      </div>
+      <div class="game-tabs">
+        <button class="game-tab" data-game="snake" onclick="App.switchGame('snake')">🐍 Snake</button>
+        <button class="game-tab" data-game="memory" onclick="App.switchGame('memory')">🧠 Memory</button>
+        <button class="game-tab" data-game="typing" onclick="App.switchGame('typing')">⌨️ Typing</button>
+        <button class="game-tab" data-game="guess" onclick="App.switchGame('guess')">🔢 Guess</button>
+        <button class="game-tab" data-game="reaction" onclick="App.switchGame('reaction')">⚡ Reaction</button>
+      </div>
+
+      <!-- Snake -->
+      <div id="game-snake" class="game-panel hidden">
+        <div class="game-instructions">⬆⬇⬅➡ Arrow keys to move • Space to restart • Touch: swipe to move</div>
+        <canvas id="snake-canvas" width="320" height="320"></canvas>
+      </div>
+
+      <!-- Memory -->
+      <div id="game-memory" class="game-panel hidden">
+        <div class="game-instructions">Tap cards to flip. Match all pairs!</div>
+        <div id="memory-grid"></div>
+      </div>
+
+      <!-- Typing -->
+      <div id="game-typing" class="game-panel hidden">
+        <div class="game-instructions">Type the text as fast and accurately as you can!</div>
+        <div id="typing-container"></div>
+      </div>
+
+      <!-- Number Guess -->
+      <div id="game-guess" class="game-panel hidden">
+        <div class="game-instructions">Guess the number between 1 and 100!</div>
+        <div id="guess-container"></div>
+      </div>
+
+      <!-- Reaction -->
+      <div id="game-reaction" class="game-panel hidden">
+        <div id="reaction-container"></div>
+      </div>
+
+      <div style="text-align:center;margin-top:16px;color:var(--text3);font-size:0.8rem">More games coming as you keep playing! 🎮</div>
+    </div>
+
+    <!-- ========== STORIES SECTION ========== -->
+    <div id="section-stories" class="section hidden">
+      <div class="section-header">
+        <div class="section-icon">📖</div>
+        <div class="section-title">Micro Stories</div>
+      </div>
+      <div id="stories-container">Loading...</div>
+    </div>
+
+    <!-- ========== WORDS SECTION ========== -->
+    <div id="section-words" class="section hidden">
+      <div class="section-header">
+        <div class="section-icon">🔤</div>
+        <div class="section-title">Word Games</div>
+      </div>
+      <div id="words-container">Loading...</div>
+    </div>
+
+    <!-- ========== MORE SECTION ========== -->
+    <div id="section-more" class="section hidden">
+      <div class="section-header">
+        <div class="section-icon">⚡</div>
+        <div class="section-title">More Fun</div>
+      </div>
+      <div id="more-container">Loading...</div>
+    </div>
+
+  </main>
+
+  <!-- ==================== BOTTOM NAV ==================== -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-nav="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-item" data-nav="jokes">
+      <span class="nav-icon">😂</span>
+      <span class="nav-label">Jokes</span>
+    </button>
+    <button class="nav-item" data-nav="trivia">
+      <span class="nav-icon">🎯</span>
+      <span class="nav-label">Trivia</span>
+    </button>
+    <button class="nav-item" data-nav="riddles">
+      <span class="nav-icon">🤔</span>
+      <span class="nav-label">Riddles</span>
+    </button>
+    <button class="nav-item" data-nav="facts">
+      <span class="nav-icon">💡</span>
+      <span class="nav-label">Facts</span>
+    </button>
+    <button class="nav-item" data-nav="games">
+      <span class="nav-icon">🎮</span>
+      <span class="nav-label">Games</span>
+    </button>
+    <button class="nav-item" data-nav="stories">
+      <span class="nav-icon">📖</span>
+      <span class="nav-label">Stories</span>
+    </button>
+    <button class="nav-item" data-nav="words">
+      <span class="nav-icon">🔤</span>
+      <span class="nav-label">Words</span>
+    </button>
+    <button class="nav-item" data-nav="more">
+      <span class="nav-icon">⚡</span>
+      <span class="nav-label">More</span>
+    </button>
+  </nav>
+
+  <!-- ==================== DAILY POPUP ==================== -->
+  <div id="daily-popup" class="daily-popup hidden">
+    <div class="popup-inner">
+      <div class="popup-header">
+        <div class="popup-emoji-wrap">
+          <span id="popup-emoji">🏠</span>
+        </div>
+        <div class="popup-text">
+          <div class="popup-title" id="popup-title">Countdown Update!</div>
+          <div class="popup-msg" id="popup-msg">Loading...</div>
+        </div>
+      </div>
+      <div class="popup-countdown" id="popup-countdown">--d --:--:--</div>
+      <div class="popup-actions">
+        <button class="popup-dismiss" onclick="Countdown.hidePopup()">Dismiss</button>
+        <button class="popup-explore" onclick="Countdown.hidePopup();App.loadSection('games')">🎮 Let's Play!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="/js/entertainment.js"></script>
+  <script src="/js/games.js"></script>
+  <script src="/js/countdown.js"></script>
+  <script src="/js/app.js"></script>
+
+</body>
+</html>
